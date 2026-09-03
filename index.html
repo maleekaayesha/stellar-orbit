@@ -1,293 +1,998 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Stellar Orbit | Cosmic Student Portfolio</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Stellar Orbit | Student Universe</title>
+
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Segoe UI", Tahoma, sans-serif;
+    }
+
+    html {
+        scroll-behavior: smooth;
+    }
+
+    body {
+        min-height: 100vh;
+        background:
+            radial-gradient(circle at 50% 40%, #211044 0%, #090914 42%, #03040a 100%);
+        color: white;
+        overflow-x: hidden;
+    }
+
+    /* =========================
+       STAR FIELD
+    ========================= */
+
+    .stars,
+    .stars::before,
+    .stars::after {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        z-index: -2;
+    }
+
+    .stars {
+        background-image:
+            radial-gradient(circle, rgba(255,255,255,.9) 1px, transparent 1px);
+        background-size: 90px 90px;
+        opacity: .45;
+        animation: drift 35s linear infinite;
+    }
+
+    .stars::before {
+        content: "";
+        background-image:
+            radial-gradient(circle, rgba(180,150,255,.8) 1px, transparent 1px);
+        background-size: 140px 140px;
+        animation: driftReverse 50s linear infinite;
+    }
+
+    .stars::after {
+        content: "";
+        background-image:
+            radial-gradient(circle, rgba(255,255,255,.7) 1px, transparent 1px);
+        background-size: 220px 220px;
+        opacity: .4;
+    }
+
+    @keyframes drift {
+        from { transform: translateY(0); }
+        to { transform: translateY(90px); }
+    }
+
+    @keyframes driftReverse {
+        from { transform: translateY(0); }
+        to { transform: translateY(-140px); }
+    }
+
+    /* =========================
+       NAVBAR
+    ========================= */
+
+    nav {
+        width: 100%;
+        padding: 18px 6%;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+
+        position: sticky;
+        top: 0;
+        z-index: 20;
+
+        background: rgba(5, 5, 15, .65);
+        backdrop-filter: blur(15px);
+        border-bottom: 1px solid rgba(255,255,255,.08);
+    }
+
+    .logo {
+        font-size: 1.3rem;
+        font-weight: 800;
+        letter-spacing: 1px;
+        background: linear-gradient(90deg,#a78bfa,#f472b6,#60a5fa);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+
+    .nav-status {
+        color: #94a3b8;
+        font-size: .85rem;
+    }
+
+    .status-dot {
+        display: inline-block;
+        width: 8px;
+        height: 8px;
+        background: #4ade80;
+        border-radius: 50%;
+        margin-right: 6px;
+        box-shadow: 0 0 10px #4ade80;
+    }
+
+    /* =========================
+       HERO
+    ========================= */
+
+    .hero {
+        min-height: 85vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        padding: 70px 20px;
+    }
+
+    .eyebrow {
+        color: #a78bfa;
+        text-transform: uppercase;
+        letter-spacing: 4px;
+        font-size: .75rem;
+        margin-bottom: 18px;
+    }
+
+    .hero h1 {
+        font-size: clamp(3.5rem, 10vw, 7rem);
+        line-height: .95;
+
+        background: linear-gradient(
+            135deg,
+            #c4b5fd,
+            #f472b6,
+            #60a5fa
+        );
+
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+
+        text-shadow: 0 0 50px rgba(167,139,250,.15);
+    }
+
+    .hero p {
+        max-width: 650px;
+        color: #aab2c5;
+        font-size: 1.15rem;
+        line-height: 1.7;
+        margin: 25px 0 35px;
+    }
+
+    .primary-btn {
+        border: none;
+        padding: 16px 34px;
+        border-radius: 999px;
+
+        color: white;
+        font-size: 1rem;
+        font-weight: 700;
+
+        cursor: pointer;
+
+        background: linear-gradient(
+            135deg,
+            #8b5cf6,
+            #ec4899
+        );
+
+        box-shadow:
+            0 0 25px rgba(139,92,246,.35);
+
+        transition: .25s;
+    }
+
+    .primary-btn:hover {
+        transform: translateY(-4px) scale(1.03);
+        box-shadow:
+            0 0 45px rgba(236,72,153,.45);
+    }
+
+    /* =========================
+       EXPLORER CREATION
+    ========================= */
+
+    .section {
+        width: min(1000px, 92%);
+        margin: auto;
+        padding: 80px 0;
+    }
+
+    .section-title {
+        text-align: center;
+        margin-bottom: 35px;
+    }
+
+    .section-title h2 {
+        font-size: 2.3rem;
+    }
+
+    .section-title p {
+        color: #94a3b8;
+        margin-top: 8px;
+    }
+
+    .profile-box {
+        max-width: 650px;
+        margin: auto;
+
+        padding: 30px;
+
+        background: rgba(255,255,255,.045);
+        border: 1px solid rgba(255,255,255,.1);
+
+        border-radius: 24px;
+
+        backdrop-filter: blur(18px);
+
+        box-shadow: 0 25px 80px rgba(0,0,0,.4);
+    }
+
+    .field {
+        margin-bottom: 20px;
+    }
+
+    .field label {
+        display: block;
+        margin-bottom: 8px;
+        color: #cbd5e1;
+        font-size: .9rem;
+    }
+
+    .field input,
+    .field textarea {
+        width: 100%;
+        padding: 14px 16px;
+
+        border-radius: 12px;
+
+        border: 1px solid rgba(255,255,255,.1);
+
+        background: rgba(5,8,20,.7);
+
+        color: white;
+        outline: none;
+
+        font-size: 1rem;
+    }
+
+    .field input:focus,
+    .field textarea:focus {
+        border-color: #a78bfa;
+        box-shadow: 0 0 18px rgba(167,139,250,.15);
+    }
+
+    .field textarea {
+        min-height: 100px;
+        resize: vertical;
+    }
+
+    /* =========================
+       PLANETS
+    ========================= */
+
+    .galaxy {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(180px,1fr));
+        gap: 25px;
+        margin-top: 40px;
+    }
+
+    .planet {
+        min-height: 210px;
+
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+
+        text-align: center;
+
+        padding: 25px;
+
+        border-radius: 24px;
+
+        background: rgba(255,255,255,.035);
+        border: 1px solid rgba(255,255,255,.09);
+
+        cursor: pointer;
+
+        transition: .3s;
+
+        position: relative;
+        overflow: hidden;
+    }
+
+    .planet::before {
+        content: "";
+        position: absolute;
+
+        width: 120px;
+        height: 120px;
+
+        border-radius: 50%;
+
+        background: radial-gradient(
+            circle,
+            rgba(167,139,250,.35),
+            transparent 70%
+        );
+
+        filter: blur(5px);
+    }
+
+    .planet:hover {
+        transform: translateY(-8px);
+        border-color: rgba(167,139,250,.5);
+        box-shadow: 0 20px 50px rgba(0,0,0,.4);
+    }
+
+    .planet-icon {
+        font-size: 4rem;
+        position: relative;
+        margin-bottom: 15px;
+
+        filter: drop-shadow(0 0 15px rgba(255,255,255,.2));
+    }
+
+    .planet h3 {
+        font-size: 1.15rem;
+        position: relative;
+    }
+
+    .planet p {
+        color: #94a3b8;
+        font-size: .8rem;
+        margin-top: 6px;
+        position: relative;
+    }
+
+    /* =========================
+       MISSION PANEL
+    ========================= */
+
+    .mission-panel {
+        display: none;
+
+        max-width: 650px;
+        margin: 45px auto 0;
+
+        padding: 30px;
+
+        border-radius: 24px;
+
+        background:
+            linear-gradient(
+                135deg,
+                rgba(139,92,246,.12),
+                rgba(236,72,153,.08)
+            );
+
+        border: 1px solid rgba(255,255,255,.12);
+
+        text-align: center;
+
+        animation: appear .4s ease;
+    }
+
+    .mission-panel.active {
+        display: block;
+    }
+
+    @keyframes appear {
+        from {
+            opacity: 0;
+            transform: translateY(15px);
         }
 
-        body {
-            background: #090a16;
-            color: #ffffff;
-            min-height: 100vh;
-            overflow-x: hidden;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            padding: 20px;
-        }
-
-        /* Cosmic Background Glow */
-        body::before {
-            content: '';
-            position: absolute;
-            top: -200px;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 600px;
-            height: 600px;
-            background: radial-gradient(circle, rgba(138, 43, 226, 0.25) 0%, rgba(9, 10, 22, 0) 70%);
-            z-index: -1;
-        }
-
-        header {
-            text-align: center;
-            margin-top: 40px;
-            margin-bottom: 30px;
-            animation: fadeInDown 1s ease;
-        }
-
-        header h1 {
-            font-size: 2.8rem;
-            background: linear-gradient(135deg, #a78bfa, #f472b6, #60a5fa);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            margin-bottom: 10px;
-            letter-spacing: 1px;
-        }
-
-        header p {
-            color: #94a3b8;
-            font-size: 1.1rem;
-        }
-
-        .container {
-            width: 100%;
-            max-width: 650px;
-            background: rgba(255, 255, 255, 0.03);
-            backdrop-filter: blur(16px);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            border-radius: 20px;
-            padding: 30px;
-            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
-            animation: fadeInUp 1s ease;
-        }
-
-        .form-group {
-            margin-bottom: 20px;
-        }
-
-        label {
-            display: block;
-            font-size: 0.9rem;
-            color: #cbd5e1;
-            margin-bottom: 8px;
-            font-weight: 500;
-        }
-
-        input, textarea {
-            width: 100%;
-            padding: 14px 18px;
-            background: rgba(15, 23, 42, 0.6);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            border-radius: 12px;
-            color: #fff;
-            font-size: 1rem;
-            outline: none;
-            transition: all 0.3s ease;
-        }
-
-        input:focus, textarea:focus {
-            border-color: #a78bfa;
-            box-shadow: 0 0 15px rgba(167, 139, 250, 0.2);
-        }
-
-        textarea {
-            resize: vertical;
-            min-height: 100px;
-        }
-
-        button.submit-btn {
-            width: 100%;
-            padding: 14px;
-            background: linear-gradient(135deg, #8b5cf6, #ec4899);
-            border: none;
-            border-radius: 12px;
-            color: white;
-            font-size: 1.1rem;
-            font-weight: 600;
-            cursor: pointer;
-            transition: transform 0.2s ease, opacity 0.2s ease;
-            box-shadow: 0 4px 15px rgba(139, 92, 246, 0.4);
-        }
-
-        button.submit-btn:hover {
-            opacity: 0.9;
-            transform: translateY(-2px);
-        }
-
-        .directory-section {
-            width: 100%;
-            max-width: 650px;
-            margin-top: 40px;
-        }
-
-        .directory-section h2 {
-            font-size: 1.5rem;
-            margin-bottom: 20px;
-            color: #e2e8f0;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-            padding-bottom: 10px;
-        }
-
-        #studentCards {
-            display: flex;
-            flex-direction: column;
-            gap: 15px;
-        }
-
-        .student-card {
-            background: rgba(30, 41, 59, 0.5);
-            border: 1px solid rgba(255, 255, 255, 0.05);
-            border-radius: 14px;
-            padding: 20px;
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-start;
-            animation: fadeIn 0.5s ease;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .student-card::before {
-            content: '';
-            position: absolute;
-            left: 0;
-            top: 0;
-            height: 100%;
-            width: 4px;
-            background: linear-gradient(to bottom, #8b5cf6, #ec4899);
-        }
-
-        .card-info h3 {
-            font-size: 1.2rem;
-            color: #f8fafc;
-            margin-bottom: 6px;
-        }
-
-        .card-info p {
-            color: #94a3b8;
-            font-size: 0.95rem;
-            line-height: 1.4;
-        }
-
-        .delete-btn {
-            background: transparent;
-            border: none;
-            color: #ef4444;
-            cursor: pointer;
-            font-size: 0.9rem;
-            opacity: 0.7;
-            transition: opacity 0.2s;
-        }
-
-        .delete-btn:hover {
+        to {
             opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .mission-panel .big-icon {
+        font-size: 4rem;
+        margin-bottom: 15px;
+    }
+
+    .mission-panel h3 {
+        font-size: 1.8rem;
+    }
+
+    .mission-panel p {
+        color: #aab2c5;
+        margin: 12px 0 22px;
+    }
+
+    /* =========================
+       PROFILE
+    ========================= */
+
+    .profile-card {
+        max-width: 650px;
+        margin: auto;
+
+        padding: 30px;
+
+        border-radius: 24px;
+
+        background: rgba(255,255,255,.04);
+        border: 1px solid rgba(255,255,255,.09);
+    }
+
+    .profile-top {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+    }
+
+    .avatar {
+        width: 75px;
+        height: 75px;
+
+        border-radius: 50%;
+
+        display: grid;
+        place-items: center;
+
+        font-size: 2.3rem;
+
+        background: linear-gradient(
+            135deg,
+            #8b5cf6,
+            #ec4899
+        );
+
+        box-shadow: 0 0 25px rgba(139,92,246,.3);
+    }
+
+    .profile-info h3 {
+        font-size: 1.5rem;
+    }
+
+    .profile-info p {
+        color: #94a3b8;
+        margin-top: 5px;
+    }
+
+    .xp-bar {
+        margin-top: 25px;
+    }
+
+    .xp-label {
+        display: flex;
+        justify-content: space-between;
+        color: #cbd5e1;
+        font-size: .85rem;
+        margin-bottom: 8px;
+    }
+
+    .bar {
+        height: 10px;
+        background: rgba(255,255,255,.08);
+        border-radius: 20px;
+        overflow: hidden;
+    }
+
+    .bar-fill {
+        width: 35%;
+        height: 100%;
+        background: linear-gradient(90deg,#8b5cf6,#ec4899);
+        border-radius: inherit;
+    }
+
+    /* =========================
+       FOOTER
+    ========================= */
+
+    footer {
+        text-align: center;
+        padding: 50px 20px;
+        color: #64748b;
+        font-size: .85rem;
+    }
+
+    /* =========================
+       MOBILE
+    ========================= */
+
+    @media(max-width:600px) {
+
+        nav {
+            padding: 15px 5%;
         }
 
-        @keyframes fadeInDown {
-            from { opacity: 0; transform: translateY(-20px); }
-            to { opacity: 1; transform: translateY(0); }
+        .nav-status {
+            display: none;
         }
 
-        @keyframes fadeInUp {
-            from { opacity: 0; transform: translateY(20px); }
-            to { opacity: 1; transform: translateY(0); }
+        .hero {
+            min-height: 75vh;
         }
 
-        @keyframes fadeIn {
-            from { opacity: 0; transform: scale(0.98); }
-            to { opacity: 1; transform: scale(1); }
+        .hero h1 {
+            font-size: 4rem;
         }
-    </style>
+
+        .profile-box,
+        .profile-card {
+            padding: 22px;
+        }
+    }
+</style>
 </head>
+
 <body>
 
-    <header>
-        <h1>Stellar Orbit</h1>
-        <p>The Creative Cosmic Student Space ✨</p>
-    </header>
+<div class="stars"></div>
 
-    <div class="container">
-        <form id="studentForm">
-            <div class="form-group">
-                <label for="studentName">Your Name / Alias</label>
-                <input type="text" id="studentName" placeholder="e.g. Nova Coder" required>
-            </div>
-            <div class="form-group">
-                <label for="studentDesc">Vibe / Description</label>
-                <textarea id="studentDesc" placeholder="e.g. Spilling coffee, fixing bugs, and building dreams under the stars 🚀✨" required></textarea>
-            </div>
-            <button type="submit" class="submit-btn">Launch Into Directory 🌌</button>
-        </form>
+<!-- NAVIGATION -->
+
+<nav>
+    <div class="logo">✦ STELLAR ORBIT</div>
+
+    <div class="nav-status">
+        <span class="status-dot"></span>
+        GALAXY ONLINE
+    </div>
+</nav>
+
+
+<!-- HERO -->
+
+<section class="hero">
+
+    <div class="eyebrow">THE STUDENT UNIVERSE</div>
+
+    <h1>Stellar Orbit</h1>
+
+    <p>
+        A cosmic space where students discover their interests,
+        complete missions, explore new skills, and become
+        legendary explorers.
+    </p>
+
+    <button class="primary-btn" onclick="scrollToExplorer()">
+        🚀 Enter the Galaxy
+    </button>
+
+</section>
+
+
+<!-- CREATE EXPLORER -->
+
+<section class="section" id="explorer">
+
+    <div class="section-title">
+        <h2>🧑‍🚀 Create Your Explorer</h2>
+
+        <p>
+            Every explorer needs an identity.
+        </p>
     </div>
 
-    <div class="directory-section">
-        <h2>Explorer List (<span id="count">0</span>)</h2>
-        <div id="studentCards">
-            <!-- Dynamic cards will appear here -->
+    <div class="profile-box">
+
+        <div class="field">
+            <label>Your Explorer Name</label>
+
+            <input
+                id="nameInput"
+                type="text"
+                placeholder="e.g. Nova Coder"
+                maxlength="25"
+            >
         </div>
+
+        <div class="field">
+            <label>Your Cosmic Vibe</label>
+
+            <textarea
+                id="vibeInput"
+                placeholder="What do you love creating, learning or exploring?"
+                maxlength="150"
+            ></textarea>
+        </div>
+
+        <button class="primary-btn" onclick="createExplorer()">
+            🌌 Launch My Explorer
+        </button>
+
     </div>
 
-    <script>
-        const form = document.getElementById('studentForm');
-        const studentCards = document.getElementById('studentCards');
-        const countSpan = document.getElementById('count');
+</section>
 
-        let students = [];
 
-        function updateList() {
-            studentCards.innerHTML = '';
-            countSpan.textContent = students.length;
+<!-- GALAXY -->
 
-            if (students.length === 0) {
-                studentCards.innerHTML = '<p style="color: #64748b; text-align: center; padding: 20px;">No explorers in orbit yet. Add yours above!</p>';
-                return;
-            }
+<section class="section">
 
-            students.forEach((student, index) => {
-                const card = document.createElement('div');
-                card.className = 'student-card';
-                card.innerHTML = `
-                    <div class="card-info">
-                        <h3>${escapeHTML(student.name)}</h3>
-                        <p>${escapeHTML(student.desc)}</p>
-                    </div>
-                    <button class="delete-btn" onclick="removeStudent(${index})">Remove</button>
-                `;
-                studentCards.appendChild(card);
+    <div class="section-title">
+
+        <h2>🌌 Explore the Galaxy</h2>
+
+        <p>
+            Choose a planet and discover a new mission.
+        </p>
+
+    </div>
+
+
+    <div class="galaxy">
+
+        <div class="planet" onclick="openMission('🧠','Knowledge','Challenge your brain with puzzles and logic.')">
+
+            <div class="planet-icon">🧠</div>
+
+            <h3>Knowledge</h3>
+
+            <p>Think beyond.</p>
+
+        </div>
+
+
+        <div class="planet" onclick="openMission('💻','Coding','Solve problems and repair digital systems.')">
+
+            <div class="planet-icon">💻</div>
+
+            <h3>Coding</h3>
+
+            <p>Build the future.</p>
+
+        </div>
+
+
+        <div class="planet" onclick="openMission('🔬','Science','Explore experiments, discoveries and mysteries.')">
+
+            <div class="planet-icon">🔬</div>
+
+            <h3>Science</h3>
+
+            <p>Discover why.</p>
+
+        </div>
+
+
+        <div class="planet" onclick="openMission('🎨','Creativity','Turn imagination into something real.')">
+
+            <div class="planet-icon">🎨</div>
+
+            <h3>Creativity</h3>
+
+            <p>Imagine more.</p>
+
+        </div>
+
+
+        <div class="planet" onclick="openMission('💡','Innovation','Find clever solutions to unusual problems.')">
+
+            <div class="planet-icon">💡</div>
+
+            <h3>Innovation</h3>
+
+            <p>Think differently.</p>
+
+        </div>
+
+
+        <div class="planet" onclick="openMission('🌱','Future','Build ideas that could change tomorrow.')">
+
+            <div class="planet-icon">🌱</div>
+
+            <h3>Future</h3>
+
+            <p>Shape tomorrow.</p>
+
+        </div>
+
+    </div>
+
+
+    <!-- MISSION -->
+
+    <div class="mission-panel" id="missionPanel">
+
+        <div class="big-icon" id="missionIcon">🚀</div>
+
+        <h3 id="missionTitle">Mission</h3>
+
+        <p id="missionDescription"></p>
+
+        <button class="primary-btn" onclick="startMission()">
+            🚀 Start Mission
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- PROFILE -->
+
+<section class="section">
+
+    <div class="section-title">
+
+        <h2>⭐ Explorer Profile</h2>
+
+        <p>Your progress through the universe.</p>
+
+    </div>
+
+
+    <div class="profile-card">
+
+        <div class="profile-top">
+
+            <div class="avatar" id="profileAvatar">
+                🚀
+            </div>
+
+            <div class="profile-info">
+
+                <h3 id="profileName">
+                    Unknown Explorer
+                </h3>
+
+                <p id="profileVibe">
+                    Your journey hasn't started yet.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="xp-bar">
+
+            <div class="xp-label">
+
+                <span>⭐ Stellar XP</span>
+
+                <span id="xpText">0 / 1000</span>
+
+            </div>
+
+            <div class="bar">
+
+                <div
+                    class="bar-fill"
+                    id="xpFill"
+                ></div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<footer>
+
+    ✦ Stellar Orbit — Explore. Create. Discover. ✦
+
+</footer>
+
+
+<script>
+
+    /* =========================
+       DATA
+    ========================= */
+
+    let explorer = {
+        name: "",
+        vibe: "",
+        xp: 0
+    };
+
+    let currentMission = null;
+
+
+    /* =========================
+       SCROLL
+    ========================= */
+
+    function scrollToExplorer() {
+
+        document
+            .getElementById("explorer")
+            .scrollIntoView({
+                behavior: "smooth"
             });
-        }
 
-        form.addEventListener('submit', function(e) {
-            e.preventDefault();
-            const name = document.getElementById('studentName').value;
-            const desc = document.getElementById('studentDesc').value;
+    }
 
-            students.push({ name, desc });
-            form.reset();
-            updateList();
-        });
 
-        function removeStudent(index) {
-            students.splice(index, 1);
-            updateList();
-        }
+    /* =========================
+       CREATE EXPLORER
+    ========================= */
 
-        function escapeHTML(str) {
-            return str.replace(/[&<>'"]/g, 
-                tag => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' }[tag] || tag)
+    function createExplorer() {
+
+        const name =
+            document
+                .getElementById("nameInput")
+                .value
+                .trim();
+
+        const vibe =
+            document
+                .getElementById("vibeInput")
+                .value
+                .trim();
+
+
+        if (!name || !vibe) {
+
+            alert(
+                "🚀 Explorer, complete your identity before launching!"
             );
+
+            return;
         }
 
-        // Initialize empty view
-        updateList();
-    </script>
+
+        explorer.name = name;
+        explorer.vibe = vibe;
+
+        explorer.xp = 100;
+
+
+        updateProfile();
+
+
+        document
+            .getElementById("explorer")
+            .scrollIntoView({
+                behavior: "smooth"
+            });
+
+
+        alert(
+            `🌌 Welcome to Stellar Orbit, ${name}!`
+        );
+
+    }
+
+
+    /* =========================
+       UPDATE PROFILE
+    ========================= */
+
+    function updateProfile() {
+
+        document
+            .getElementById("profileName")
+            .textContent =
+            explorer.name || "Unknown Explorer";
+
+
+        document
+            .getElementById("profileVibe")
+            .textContent =
+            explorer.vibe ||
+            "Your journey hasn't started yet.";
+
+
+        document
+            .getElementById("xpText")
+            .textContent =
+            `${explorer.xp} / 1000`;
+
+
+        const percentage =
+            Math.min(
+                (explorer.xp / 1000) * 100,
+                100
+            );
+
+
+        document
+            .getElementById("xpFill")
+            .style.width =
+            percentage + "%";
+
+    }
+
+
+    /* =========================
+       OPEN MISSION
+    ========================= */
+
+    function openMission(
+        icon,
+        title,
+        description
+    ) {
+
+        currentMission = title;
+
+
+        document
+            .getElementById("missionIcon")
+            .textContent = icon;
+
+
+        document
+            .getElementById("missionTitle")
+            .textContent =
+            title + " Mission";
+
+
+        document
+            .getElementById("missionDescription")
+            .textContent =
+            description;
+
+
+        document
+            .getElementById("missionPanel")
+            .classList
+            .add("active");
+
+
+        document
+            .getElementById("missionPanel")
+            .scrollIntoView({
+                behavior: "smooth",
+                block: "center"
+            });
+
+    }
+
+
+    /* =========================
+       START MISSION
+    ========================= */
+
+    function startMission() {
+
+        if (!explorer.name) {
+
+            alert(
+                "🧑‍🚀 Create your explorer profile first!"
+            );
+
+            scrollToExplorer();
+
+            return;
+        }
+
+
+        explorer.xp += 50;
+
+
+        if (explorer.xp > 1000) {
+            explorer.xp = 1000;
+        }
+
+
+        updateProfile();
+
+
+        alert(
+            `✨ Mission launched!\n\n+50 Stellar XP\n\n${currentMission} systems activated.`
+        );
+
+    }
+
+
+    /* =========================
+       INITIALIZE
+    ========================= */
+
+    updateProfile();
+
+</script>
+
 </body>
 </html>
